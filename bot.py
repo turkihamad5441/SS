@@ -2,7 +2,7 @@ import json
 from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 
-TOKEN = "ضع_توكن_البوت_هنا"
+TOKEN = "8918605348:AAFT42eN6_ahC59GFgfhd5Fd_cjWAXwhkbQ"
 
 async def handle_web_app_data(update: Update, context: ContextTypes.DEFAULT_TYPE):
     try:
