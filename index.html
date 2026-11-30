@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تركي للتنزيلات</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: var(--tg-theme-bg-color, #17212b);
+      color: var(--tg-theme-text-color, #ffffff);
+      padding: 20px;
+      text-align: center;
+    }
+    input {
+      width: 90%;
+      padding: 14px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: 1px solid #2b5278;
+      background: var(--tg-theme-secondary-bg-color, #242f3d);
+      color: var(--tg-theme-text-color, #ffffff);
+      font-size: 16px;
+    }
+    button {
+      width: 95%;
+      padding: 14px;
+      background-color: var(--tg-theme-button-color, #2ea6ff);
+      color: var(--tg-theme-button-text-color, #ffffff);
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>تركي للتنزيلات</h2>
+  <p>الصق رابط الفيديو بالأسفل للتحميل</p>
+  
+  <input type="url" id="videoUrl" placeholder="https://..." required>
+  <button onclick="sendLink()">تحميل الآن</button>
+
+  <script>
+    const tg = window.Telegram.WebApp;
+    tg.expand(); // توسيع الشاشة بالكامل
+
+    function sendLink() {
+      const url = document.getElementById('videoUrl').value;
+      if (!url) {
+        tg.showAlert("الرجاء إدخال الرابط أولاً!");
+        return;
+      }
+      // إرسال الرابط مباشرة إلى البوت وإغلاق الواجهة
+      tg.sendData(JSON.stringify({ action: "download", url: url }));
+      tg.close();
+    }
+  </script>
+</body>
+</html>
